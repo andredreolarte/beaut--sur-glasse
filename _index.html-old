@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        /* reset */
+        * { margin:0; }
+
+        /* utilitaire */
+        img { max-width: 100%; display: block; }
+
+        /* typo */
+        body { font-family: system-ui; } 
+
+
+        /* /  /  /  /  /  /  /  /  /  /  /  / */
+        /*/  VERSION 1   /  /  /  /  /  /  / */
+
+        h1 {
+            position: absolute;
+            top:0;
+            left:0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            pointer-events: none;
+            font-size: 16vw;
+            color: white;
+            mix-blend-mode: difference;
+            text-shadow: 0 0 0.2em #09F;
+        }
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+            }
+        }
+        h1 {
+            opacity: 1;
+            animation: fadeOut 5s forwards;
+        }
+
+
+        audio{
+            position: absolute;
+            top: 1rem;
+            right: 1rem
+        }
+
+
+        body{ display: flex; }
+
+        figure { min-height: 100vh; }
+        
+        figure img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover;
+        }
+
+        /* interactive */
+        figure {
+            flex: 1;
+            transition: flex-grow 500ms ease-in-out;
+        }
+        figure:hover{
+            flex-grow: 10;
+        }
+
+        /*
+        figure img{ 
+            filter: grayscale(1);
+            transition: all 3s ease-in-out;
+        }
+        figure img:hover{
+            filter: none;
+        }
+        */
+
+
+
+    </style>
+
+</head>
+<body>
+    
+    <h1>kittenz</h1>
+    <audio controls autoplay loop src="music.mp3"></audio>
+
+    <figure><a data-lightbox="photo" href=""><img src="image01_web.jpg" alt=""></a></figure>
+    <figure><a data-lightbox="photo" href="image02_huge.jpg"><img src="image02_web.jpg" alt=""></a></figure>
+ 
+
+    <link rel="stylesheet" href="lightbox/css/lightbox.css">
+    <script src="lightbox/js/lightbox-plus-jquery.min.js"></script>
+    <script>
+        lightbox.option({
+          'resizeDuration': 100,
+          'wrapAround': true,
+          'fadeDuration': 100,
+          'showImageNumberLabel': false,
+          'positionFromTop': 10
+
+        })
+    </script>
+    <style>
+        .lightboxOverlay{
+            background-color: white;
+        }
+
+        .lightbox .lb-image {
+            border: none;
+            border-radius: 0;
+        }
+
+        /*
+        .lb-nav a.lb-prev {
+            background: none;
+        }
+        .lb-nav a.lb-prev:before{
+            content: "<";
+            font-size: 128px;
+        }
+       */
+    </style>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beauty in Ice</title>
+
+  <style>
+
+	* { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: sans-serif;
+      background: linear-gradient( in oklab 90deg , red, magenta);
+      color: #fff;
+	  padding: 1px;
+    }
+
+
+	.title { 
+		outline: 4px solid black;
+		overflow: hidden;
+	}
+    h1 {
+      font-size: 11.2vw;
+	  transform: translateX(-0.12em) translateY(-0.2em);
+
+	  white-space: nowrap;
+
+	  z-index: -1;
+    }
+
+
+
+
+	/* page */
+
+	body{
+		display: flex;
+		flex-direction: column;
+		height: 100vh;
+		justify-content: space-between;
+	}
+	body > .title  { flex: 0 1 auto; }
+	body > .gallery{flex: 1 0 auto;}
+
+
+    /* Galerie */
+    .gallery {
+      display: grid;
+      gap: 1px;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+    }
+
+    .gallery img {
+		width: 100%;
+		height: 100%;
+      object-fit: cover;
+      background: #0a1528;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+  
+	
+    
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.9);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .lightbox img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 10px;
+      box-shadow: 0 0 20px black;
+    }
+
+    .lightbox:active {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+	<div class="title">
+		<h1>Late Anthropocene</h1>
+	</div>
+
+  <div class="gallery">
+    <img src="image04_huge.jpg" onclick="openLightbox(this.src)">
+    <img src="image02_huge.jpg" onclick="openLightbox(this.src)">
+    <img src="image01_web.jpg" onclick="openLightbox(this.src)">
+    <img src="image03_huge.jpg" onclick="openLightbox(this.src)">
+    <img src="photo01_huge.jpg" onclick="openLightbox(this.src)">
+    <img src="photo03_huge.jpg" onclick="openLightbox(this.src)">
+	<img src="photo02_huge.jpg" onclick="openLightbox(this.src)">
+    <img src="photo04_huge.jpg" onclick="openLightbox(this.src)">
+  </div>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img">
+  </div>
+
+<script>
+  function openLightbox(src) {
+    document.getElementById("lightbox-img").src = src;
+    document.getElementById("lightbox").style.display = "flex";
+  }
+
+  function closeLightbox() {
+    document.getElementById("lightbox").style.display = "none";
+  }
+</script>
+
+</body>
+</html>
